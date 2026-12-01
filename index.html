@@ -3,402 +3,447 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luisina Ysa — Analista de Datos</title>
-<meta name="description" content="Analista de datos freelance. Organizo información, automatizo tareas y desarrollo reportes y tableros para facilitar el seguimiento del negocio.">
+<title>Luisina Ysa — Análisis de datos para empresas</title>
+<meta name="description" content="Centralizo datos, automatizo tareas y desarrollo reportes de gestión que se actualizan de forma automática.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #0D0D0D;
-  --surface: #1A1A1A;
-  --surface-2: #222222;
-  --ink: #FAFAF6;
-  --ink-soft: #A6A39B;
-  --accent: #0BC4D9;
-  --accent-lime: #07D9D9;
-  --terra: #F24949;
-  --line: #262626;
-  --max-width: 760px;
+  --bg: #FFFFFF;
+  --bg-alt: #F5F6F6;
+  --ink: #14181F;
+  --ink-soft: #4E5661;
+  --line: #E1E4E6;
+  /* Oscuro del portfolio */
+  --dark: #0D0D0D;
+  --dark-2: #1A1A1A;
+  --dark-line: #2B2B2B;
+  --dark-soft: #A6A39B;
+  /* Colores para destacar */
+  --pink: #F24949;        /* sobre oscuro y en rellenos */
+  --pink-text: #C92E2E;   /* texto rosado sobre blanco */
+  --pink-btn: #D93636;
+  --turq: #0BC4D9;        /* sobre oscuro y en rellenos */
+  --turq-text: #07798A;   /* texto turquesa sobre blanco */
+  --turq-soft: #E2F7FA;
+  --max-width: 1120px;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Roboto', -apple-system, sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3 { font-family: 'Manrope', 'Inter', sans-serif; margin: 0; }
+a { color: var(--turq-text); }
+img { max-width: 100%; display: block; }
 
-h1, h2, h3 {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 0;
-  color: var(--ink);
-}
-
-a { color: inherit; text-decoration: none; }
-
-.top-bar { height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent-lime), var(--terra)); }
-
-.data-bg {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  z-index: -1; pointer-events: none; opacity: 0.12;
-}
+.top-bar { height: 5px; background: linear-gradient(90deg, var(--turq), var(--pink)); }
+.wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
 /* Header */
-.site-header {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.wordmark-group { display: flex; align-items: center; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .logo-badge {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 50%;
-  background: var(--terra); color: #FAFAF6;
-  font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 0.85rem;
-  margin-right: 0.6rem; flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 50%; background: var(--pink); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 14px;
 }
-.wordmark { font-family: 'Libre Baskerville', serif; font-size: 1.15rem; font-weight: 700; }
-.main-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--ink-soft); }
-.main-nav a:hover { color: var(--accent); }
+.brand-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; }
+.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; }
+.main-nav a { color: var(--ink-soft); text-decoration: none; }
+.main-nav a:hover { color: var(--turq-text); }
+.main-nav .nav-cta { background: var(--dark); color: #FFFFFF; padding: 10px 18px; border-radius: 30px; font-weight: 600; }
+.main-nav .nav-cta:hover { background: var(--pink-btn); color: #FFFFFF; }
+
+/* Botones */
+.btn { display: inline-block; text-decoration: none; padding: 14px 26px; border-radius: 30px; font-weight: 600; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.btn-primary { background: var(--pink-btn); color: #FFFFFF; }
+.btn-primary:hover { background: #B82B2B; color: #FFFFFF; }
+.btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--turq-text); color: var(--turq-text); }
+
+/* Títulos de sección */
+.eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--turq-text); }
+.section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 680px; margin-bottom: 40px; }
+.section-head h2 { font-size: 28px; line-height: 1.2; font-weight: 800; border-bottom: 4px solid var(--pink); padding-bottom: 8px; }
+.section-head p { margin: 0; color: var(--ink-soft); }
 
 /* Hero */
-.hero { max-width: var(--max-width); margin: 0 auto; padding: 2.5rem 1.5rem 3.5rem; }
-.eyebrow {
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 500;
-  margin: 0 0 1rem;
-}
-.hero h1 {
-  font-size: 2.5rem;
-  line-height: 1.2;
-  margin-bottom: 1.25rem;
-  max-width: 24ch;
-  display: inline-block;
-  border-bottom: 3px solid var(--terra);
-  padding-bottom: 0.5rem;
-}
-.hero-sub { color: var(--ink-soft); max-width: 56ch; margin: 0 0 2rem; font-size: 1.05rem; }
-.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.hero { padding-top: 80px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.hero-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px; }
+.hero h1 { font-size: 42px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+.hero h1 .hl { color: var(--pink-text); }
+.hero-sub { margin: 0; font-size: 17px; color: var(--ink-soft); max-width: 520px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-visual { flex: 1 1 400px; }
+.viz { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 12px; box-shadow: 0 24px 48px rgba(13, 13, 13, 0.08); max-width: 500px; margin-left: auto; }
+.viz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.viz-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; }
+.viz-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+.viz-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.viz-legend .dot-turq { background: var(--turq); }
+.viz-legend .dot-pink { background: var(--pink); margin-left: 8px; }
+.hero-chart { display: block; width: 100%; height: auto; }
 
-.btn {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-weight: 700; font-size: 0.95rem;
-  padding: 0.8rem 1.6rem; border-radius: 30px;
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.btn-primary { background: var(--terra); color: #FAFAF6; }
-.btn-primary:hover { background: var(--accent); color: #04262b; transform: scale(1.03); }
-.btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+/* Bandas */
+.band { padding: 88px 0; }
+.band-alt { background: var(--bg-alt); }
+.band-dark { background: var(--dark); color: #FFFFFF; }
+.band-dark .section-head h2 { color: #FFFFFF; }
+.band-dark .eyebrow { color: var(--turq); }
 
-/* Sections */
-.section {
-  max-width: var(--max-width);
-  margin: 0 auto 1.5rem;
-  padding: 2.25rem 1.75rem;
-  background: var(--surface);
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  scroll-margin-top: 1.5rem;
+/* Problemas: recuadros claros que se oscurecen al pasar el mouse */
+.problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.problem {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; display: flex; flex-direction: column; gap: 18px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-.section-num {
-  font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--ink-soft); margin: 0 0 0.5rem;
-}
-.section-num b { color: var(--terra); font-weight: 500; }
-.section h2 {
-  font-size: 1.45rem;
-  margin-bottom: 0.9rem;
-  display: inline-block;
-  border-bottom: 3px solid var(--terra);
-  padding-bottom: 0.4rem;
-}
-.section-intro { color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 62ch; }
-.section p { color: var(--ink-soft); max-width: 62ch; }
-.section strong { color: var(--ink); }
-.note { font-size: 0.88rem; color: var(--ink-soft); margin: 1.25rem 0 0; }
+.tag { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 6px; }
+.tag-pink { color: var(--pink-text); }
+.tag-turq { color: var(--turq-text); }
+.tag-dark { color: var(--ink); }
+.problem-text { margin: 0; font-size: 15px; color: var(--ink-soft); transition: color 0.2s ease; }
+.problem h3 { font-size: 16px; line-height: 1.3; color: var(--ink); margin-bottom: 2px; transition: color 0.2s ease; }
+.problem .fix { border-top: 1px solid var(--line); padding-top: 16px; transition: border-color 0.2s ease; }
+.problem .fix p:not(.tag) { margin: 0; font-size: 14px; color: var(--ink-soft); transition: color 0.2s ease; }
+.problem:hover { background: var(--dark); border-color: var(--dark); transform: translateY(-3px); }
+.problem:hover h3 { color: #FFFFFF; }
+.problem:hover .tag-pink { color: var(--pink); }
+.problem:hover .tag-turq { color: var(--turq); }
+.problem:hover .fix p:not(.tag), .problem:hover .problem-text { color: #D6D3CC; }
+.problem:hover .fix { border-color: var(--dark-line); }
+.problem-cta { background: var(--pink-btn); border-color: var(--pink-btn); justify-content: space-between; }
+.problem-cta .problem-text, .problem-cta:hover .problem-text { color: #FFFFFF; }
+.problem-cta a { color: #FFFFFF; font-weight: 700; text-decoration: none; }
 
-.text-link {
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent-lime);
-  padding-bottom: 2px;
-  font-size: 0.95rem;
+/* Servicios */
+.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.service { border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s ease; }
+.service, .case { transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.service h3, .service p, .service .icon, .case h3, .case-client, .case-grid p, .case-grid > div { transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.service:hover, .case:hover { background: var(--dark); border-color: var(--dark); transform: translateY(-3px); }
+.service:hover h3, .case:hover h3, .case:hover .case-client, .case:hover .case-grid p, .case:hover .tag-dark { color: #FFFFFF; }
+.service:hover p:not(.consult), .service:hover .service-text { color: var(--dark-soft); }
+.service:hover .icon { background: var(--dark-2); }
+.service:hover svg { stroke: var(--turq); }
+.service:hover .consult, .case:hover .more { color: var(--pink); }
+.case:hover .tag-pink { color: var(--pink); }
+.case:hover .tag-turq { color: var(--turq); }
+.case:hover .case-grid > div + div { border-color: var(--dark-line); }
+.case:hover .case-shot { background: var(--dark-2); }
+.service .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--turq-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.service svg { width: 26px; height: 26px; stroke: var(--turq-text); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.service h3 { font-size: 17px; }
+.service p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.consult { margin-top: auto; padding-top: 10px; font-size: 15px; font-weight: 700; color: var(--pink-text); text-decoration: none; }
+.consult:hover { color: #9E2222; }
+
+/* Casos */
+.case { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-bottom: 20px; }
+.case:last-child { margin-bottom: 0; }
+.case-body { flex: 1 1 520px; display: flex; flex-direction: column; gap: 20px; }
+.case-client {
+  display: inline-block; margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink);
+  text-transform: uppercase; letter-spacing: 0.06em; padding: 0 2px;
+  background: linear-gradient(transparent 58%, rgba(11, 196, 217, 0.35) 58%);
 }
-.text-link:hover { opacity: 0.7; }
+.case h3 { font-size: 20px; line-height: 1.3; }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.case-grid > div + div { border-left: 1px solid #D3D9DC; padding-left: 24px; }
+.case-grid p { margin: 0; font-size: 14px; }
+.case .more { align-self: flex-start; font-weight: 700; font-size: 15px; color: var(--pink-text); text-decoration: none; }
+.case .more:hover { color: #9E2222; }
+.case-shot { flex: 1 1 300px; background: var(--dark); border-radius: 12px; padding: 10px; }
+.case-shot img { border-radius: 6px; }
 
-/* Services */
-.services { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-.service {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.15rem 1.2rem;
-  transition: border-color 0.15s ease;
+/* Sobre mí */
+.about { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.about img { flex: 0 0 auto; width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 5px solid var(--turq); }
+.about-text { flex: 1 1 460px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.about-text h2 { font-size: 28px; line-height: 1.2; font-weight: 800; border-bottom: 4px solid var(--pink); padding-bottom: 8px; }
+.about-text p { margin: 0; font-size: 16px; color: var(--ink-soft); max-width: 56ch; }
+.about-text strong { color: var(--ink); }
+
+/* Proceso */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.steps li { border-top: 4px solid var(--turq); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.step-num { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; line-height: 1; color: var(--pink-text); }
+.steps h3 { font-size: 17px; }
+.steps p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.tools { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.tools p { margin: 0; flex: 1 1 260px; font-weight: 600; }
+.chips { flex: 2 1 440px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.chips span { background: var(--turq-soft); color: #055F6C; padding: 6px 14px; border-radius: 999px; font-weight: 500; }
+
+/* Preguntas */
+.faq-wrap { max-width: 860px; }
+.faq { border-top: 1px solid var(--line); padding: 20px 0; }
+.faq:last-child { border-bottom: 1px solid var(--line); }
+.faq h3 { font-size: 16px; margin-bottom: 4px; }
+.faq p { margin: 0; color: var(--ink-soft); }
+
+/* Contacto */
+.contact { background: var(--dark); color: #FFFFFF; border-top: 5px solid var(--pink); }
+.contact-inner { padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+.contact-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
+.contact-text h2 { font-size: 30px; line-height: 1.2; font-weight: 800; }
+.contact-text h2 .hl { color: var(--turq); }
+.contact-text p { margin: 0; font-size: 16px; color: var(--dark-soft); }
+.contact-actions { flex: 0 1 320px; display: flex; flex-direction: column; gap: 12px; }
+.contact-actions a { text-align: center; text-decoration: none; padding: 14px 20px; border-radius: 30px; font-weight: 600; }
+.contact-actions .wa { background: var(--pink-btn); color: #FFFFFF; }
+.contact-actions .wa:hover { background: #B82B2B; }
+.contact-actions .mail { border: 1.5px solid var(--turq); color: var(--turq); }
+.contact-actions .mail:hover { background: var(--turq); color: var(--dark); }
+.contact-actions .li { color: #FFFFFF; text-decoration: underline; padding: 8px; }
+
+.site-footer { background: var(--dark); color: var(--dark-soft); font-size: 14px; }
+.site-footer .wrap { padding-top: 24px; padding-bottom: 28px; border-top: 1px solid var(--dark-line); }
+
+@media (max-width: 900px) {
+  .problems, .services, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.service:hover { border-color: var(--accent); }
-.service svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.6rem; }
-.service h3 { font-size: 1rem; margin-bottom: 0.3rem; }
-.service p { margin: 0; font-size: 0.92rem; }
-
-/* Projects */
-.tagline {
-  font-family: 'Libre Baskerville', serif;
-  font-style: italic;
-  color: var(--ink);
-  border-left: 3px solid var(--terra);
-  padding-left: 1rem;
-  margin: 0 0 1.75rem;
-}
-.project {
-  display: block;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.25rem 1.3rem;
-  margin-bottom: 0.9rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.project:hover { border-color: var(--accent); transform: translateY(-2px); }
-.project:last-child { margin-bottom: 0; }
-.project-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 1px 8px;
-  border-radius: 4px;
-  margin-bottom: 0.6rem;
-}
-.project h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.35rem; }
-.project-stats { font-size: 0.85rem; color: var(--ink); margin: 0 0 0.4rem; }
-.project-stats b { color: var(--accent); font-weight: 500; }
-.project p { margin: 0 0 0.8rem; font-size: 0.95rem; }
-.project .more { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
-
-/* About */
-.about-head { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
-.about-head img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--line); }
-.about-head h2 { margin-bottom: 0; }
-
-.sub-block { border-top: 1px solid var(--line); margin-top: 1.75rem; padding-top: 1.5rem; }
-.sub-block h3 { font-size: 1.1rem; margin-bottom: 1rem; }
-
-/* Skills */
-.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
-.skill-group h4 {
-  font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 0.78rem;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 0.5rem;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chips span {
-  font-size: 0.82rem; background: var(--paper); border: 1px solid var(--accent);
-  color: var(--accent); padding: 3px 10px; border-radius: 30px;
-}
-
-/* Experience */
-.exp-entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
-.exp-entry h4 { font-family: 'Libre Baskerville', serif; font-size: 1rem; margin: 0; }
-.exp-dates { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
-.exp-entry ul { color: var(--ink-soft); margin: 0.4rem 0 0; padding-left: 1.1rem; max-width: 62ch; }
-.exp-entry li { margin-bottom: 0.3rem; }
-
-/* Contact */
-.contact {
-  border-color: var(--terra);
-  background: linear-gradient(160deg, #1f1414 0%, var(--surface) 55%);
-}
-.contact h2 { border-bottom-color: var(--accent); }
-.contact-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0 1.25rem; }
-.contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-
-/* Footer */
-.site-footer { max-width: var(--max-width); margin: 0 auto; padding: 2rem 1.5rem 4rem; color: var(--ink-soft); font-size: 0.85rem; }
-
-@media (max-width: 800px) {
-  .section { margin-left: 1rem; margin-right: 1rem; }
-}
-
 @media (max-width: 600px) {
-  .site-header { flex-direction: column; align-items: flex-start; }
-  .hero h1 { font-size: 1.85rem; }
-  .services, .skills-grid { grid-template-columns: 1fr; }
-  .section { padding: 1.75rem 1.25rem; }
+  .hero { padding-top: 48px; padding-bottom: 56px; }
+  .hero h1 { font-size: 30px; }
+  .section-head h2, .about-text h2, .contact-text h2 { font-size: 24px; }
+  .band, .contact-inner { padding-top: 56px; padding-bottom: 56px; }
+  .problems, .services, .steps, .case-grid { grid-template-columns: 1fr; }
+  .case-grid { gap: 16px; }
+  .case-grid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid #D3D9DC; padding-top: 16px; }
+  .case { padding: 22px; }
+  .about img { width: 170px; height: 170px; }
 }
 </style>
 </head>
 <body>
 <div class="top-bar"></div>
-<svg class="data-bg" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polyline points="0,900 120,860 240,880 360,760 480,800 600,640 720,690 840,560 960,600 1000,540" fill="none" stroke="#0BC4D9" stroke-width="3"/>
-  <polyline points="0,1050 100,1020 220,1040 340,980 460,1000 580,920 700,950 820,870 940,900 1000,860" fill="none" stroke="#07D9D9" stroke-width="3"/>
-  <polyline points="0,150 110,190 230,160 350,220 470,190 590,250 710,210 830,270 950,240 1000,280" fill="none" stroke="#F24949" stroke-width="3"/>
-  <circle cx="240" cy="880" r="6" fill="#0BC4D9"/>
-  <circle cx="600" cy="640" r="6" fill="#0BC4D9"/>
-  <circle cx="840" cy="560" r="6" fill="#0BC4D9"/>
-  <circle cx="340" cy="980" r="6" fill="#07D9D9"/>
-  <circle cx="700" cy="950" r="6" fill="#07D9D9"/>
-  <circle cx="350" cy="220" r="6" fill="#F24949"/>
-  <circle cx="710" cy="210" r="6" fill="#F24949"/>
-</svg>
 
 <header class="site-header" id="inicio">
-  <a href="index.html" class="wordmark-group">
-    <span class="logo-badge">LY</span>
-    <span class="wordmark">Luisina Ysa</span>
-  </a>
-  <nav class="main-nav">
-    <a href="#inicio">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand">
+      <span class="logo-badge">LY</span>
+      <span class="brand-name">Luisina Ysa</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#soluciones">Soluciones</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Casos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#contacto" class="nav-cta">Solicitar reunión</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <p class="eyebrow">Analista de datos</p>
-    <h1>Gestión de información, reporting y automatización</h1>
-    <p class="hero-sub">Organizo datos, automatizo tareas y desarrollo reportes y tableros para mejorar la gestión de las empresas.</p>
-    <div class="hero-actions">
-      <a href="#servicios" class="btn btn-primary">Conocer servicios ↗</a>
-      <a href="#proyectos" class="btn btn-ghost">Ver proyectos ↗</a>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Análisis de datos para pymes y empresas</p>
+      <h1>Información ordenada para tomar <span class="hl">mejores decisiones</span></h1>
+      <p class="hero-sub">Centralizo los datos de tu empresa, automatizo tareas repetitivas y desarrollo reportes de gestión que se actualizan de forma automática, con las herramientas que tu equipo ya utiliza.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">Solicitar una reunión inicial</a>
+        <a href="#proyectos" class="btn btn-ghost">Ver casos de trabajo</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="viz">
+        <svg class="hero-chart" viewBox="0 0 480 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="16" y1="153.5" x2="470" y2="153.5" stroke="#EEF0F1" stroke-width="1"/><line x1="16" y1="111.0" x2="470" y2="111.0" stroke="#EEF0F1" stroke-width="1"/><line x1="16" y1="68.5" x2="470" y2="68.5" stroke="#EEF0F1" stroke-width="1"/><line x1="16" y1="26.0" x2="470" y2="26.0" stroke="#EEF0F1" stroke-width="1"/>
+            <line x1="16" y1="196" x2="470" y2="196" stroke="#D3D9DC" stroke-width="1"/>
+            <rect x="26" y="86.0" width="22" height="110.0" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="64" y="89.7" width="22" height="106.3" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="102" y="76.2" width="22" height="119.8" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="140" y="54.0" width="22" height="142.0" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="178" y="41.6" width="22" height="154.4" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="216" y="67.8" width="22" height="128.2" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="254" y="80.3" width="22" height="115.7" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="292" y="63.9" width="22" height="132.1" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="330" y="80.0" width="22" height="116.0" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="368" y="79.6" width="22" height="116.4" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="406" y="71.8" width="22" height="124.2" rx="5" fill="#0BC4D9" opacity="0.55"/><rect x="444" y="61.3" width="22" height="134.7" rx="5" fill="#07798A" opacity="1"/>
+            <path d="M37.0,76.8 L75.0,82.1 L113.0,70.9 L151.0,41.4 L189.0,33.5 L227.0,57.6 L265.0,60.3 L303.0,68.5 L341.0,72.6 L379.0,72.4 L417.0,71.8 L455.0,61.3" fill="none" stroke="#F24949" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="37.0" cy="76.8" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="75.0" cy="82.1" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="113.0" cy="70.9" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="151.0" cy="41.4" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="189.0" cy="33.5" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="227.0" cy="57.6" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="265.0" cy="60.3" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="303.0" cy="68.5" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="341.0" cy="72.6" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="379.0" cy="72.4" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="417.0" cy="71.8" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/><circle cx="455.0" cy="61.3" r="3.5" fill="#FFFFFF" stroke="#F24949" stroke-width="2"/>
+          </svg>
+      </div>
     </div>
   </section>
 
-  <section id="servicios" class="section">
-    <p class="section-num"><b>01</b> · Servicios</p>
-    <h2>¿Qué puedo resolver en tu empresa?</h2>
-    <p class="section-intro">Herramientas a medida para ordenar la información y simplificar el trabajo diario.</p>
-
-    <div class="services">
-      <div class="service">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V5.5"/><path d="M5 12v6.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V12"/></svg>
-        <h3>Organización de datos</h3>
-        <p>Bases, planillas y consolidación de información.</p>
+  <section id="soluciones" class="band band-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Situaciones frecuentes</p>
+        <h2>Problemas habituales en la gestión de la información</h2>
       </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><path d="M5 9l4-3 4 2 6-4"/></svg>
-        <h3>Reporting y tableros</h3>
-        <p>Indicadores e informes para gestionar.</p>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="M15 12l2 2 2-2"/></svg>
-        <h3>Automatización</h3>
-        <p>Menos tareas manuales y procesos más simples.</p>
-      </div>
-      <div class="service">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.5 1.5L13 8.5"/><path d="M8.5 16h7"/></svg>
-        <h3>Seguimiento y gestión</h3>
-        <p>Clientes, actividades, vencimientos y controles.</p>
+      <div class="problems">
+        <div class="problem">
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La información está distribuida en múltiples planillas, sistemas y correos, sin una versión confiable.</p></div>
+          <div class="fix"><p class="tag tag-turq">Solución</p><h3>Centralización de datos</h3><p>Una base única, ordenada y actualizada.</p></div>
+        </div>
+        <div class="problem">
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La elaboración de los reportes periódicos requiere procesos manuales y demanda días de trabajo.</p></div>
+          <div class="fix"><p class="tag tag-turq">Solución</p><h3>Tableros de gestión</h3><p>Indicadores clave que se actualizan automáticamente.</p></div>
+        </div>
+        <div class="problem">
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">Los resultados del mes se conocen recién al cierre, cuando ya no hay margen para corregir.</p></div>
+          <div class="fix"><p class="tag tag-turq">Solución</p><h3>Seguimiento y proyecciones</h3><p>Control parcial del período y estimación del cierre.</p></div>
+        </div>
+        <div class="problem">
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El equipo dedica horas a tareas repetitivas: copiar datos, consolidar archivos, enviar reportes.</p></div>
+          <div class="fix"><p class="tag tag-turq">Solución</p><h3>Automatización de procesos</h3><p>Menos tareas manuales y menos errores.</p></div>
+        </div>
+        <div class="problem">
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El seguimiento de clientes, vencimientos y actividades depende de la memoria de cada persona.</p></div>
+          <div class="fix"><p class="tag tag-turq">Solución</p><h3>Aplicaciones de gestión</h3><p>Herramientas simples para registrar y controlar cada tarea.</p></div>
+        </div>
+        <div class="problem problem-cta">
+          <p class="problem-text">¿Tu empresa enfrenta una situación diferente? Cada solución se adapta a los procesos y necesidades de la organización.</p>
+          <a href="#contacto">Consultar sin compromiso →</a>
+        </div>
       </div>
     </div>
-
-    <p class="note">Cada solución se adapta al proceso y a las necesidades de la empresa.</p>
   </section>
 
-  <section id="proyectos" class="section">
-    <p class="section-num"><b>02</b> · Proyectos</p>
-    <h2>Soluciones aplicadas a casos reales</h2>
-    <p class="section-intro">Una selección de proyectos que muestran cómo trabajo con datos, procesos y herramientas digitales.</p>
-    <p class="tagline">Ordeno datos dispersos hasta que cuentan una historia.</p>
-
-    <a class="project" href="proyecto-estaciones.html">
-      <span class="project-tag">Reporting · ETL · BI</span>
-      <h3>Consolidación de datos para una cadena de estaciones de servicio</h3>
-      <p class="project-stats"><b>7</b> estaciones · <b>6</b> años de histórico</p>
-      <p>Un proceso automatizado para centralizar información y mejorar el reporting.</p>
-      <span class="more">Ver proyecto completo ↗</span>
-    </a>
-
-    <a class="project" href="proyecto-volumenes-parciales.html">
-      <span class="project-tag">Seguimiento · Proyecciones</span>
-      <h3>Análisis y proyección de volúmenes parciales</h3>
-      <p class="project-stats"><b>7</b> estaciones · <b>3</b> cortes mensuales</p>
-      <p>Seguimiento mensual y estimación del cierre a partir de datos parciales.</p>
-      <span class="more">Ver proyecto completo ↗</span>
-    </a>
-
-    <a class="project" href="proyecto-asesoria.html">
-      <span class="project-tag">Gestión · Aplicaciones</span>
-      <h3>Base de datos y app para una asesoría financiera</h3>
-      <p class="project-stats"><b>4</b> ALyC integradas · <b>9</b> tablas conectadas</p>
-      <p>Una herramienta de gestión para centralizar información de clientes y facilitar su seguimiento.</p>
-      <span class="more">Ver proyecto completo ↗</span>
-    </a>
+  <section id="servicios" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Modalidades de trabajo</p>
+        <h2>Servicios</h2>
+      </div>
+      <div class="services">
+        <div class="service">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/><path d="M8.5 11h5"/></svg></div>
+          <h3>Diagnóstico de datos</h3>
+          <p>Relevamiento de cómo se registra y utiliza la información, con un informe de mejoras priorizadas.</p>
+          <a class="consult" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20el%20servicio%20de%20Diagn%C3%B3stico%20de%20datos." target="_blank" rel="noopener">Consultar →</a>
+        </div>
+        <div class="service">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><path d="M5 9l4-3 4 2 6-4"/></svg></div>
+          <h3>Tablero de gestión</h3>
+          <p>Definición de indicadores y desarrollo de un tablero en Power BI, Looker Studio o Google Sheets.</p>
+          <a class="consult" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20el%20servicio%20de%20Tablero%20de%20gesti%C3%B3n." target="_blank" rel="noopener">Consultar →</a>
+        </div>
+        <div class="service">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="M15 12l2 2 2-2"/></svg></div>
+          <h3>Automatización</h3>
+          <p>Consolidación automática de archivos, carga de datos y generación de reportes periódicos.</p>
+          <a class="consult" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20el%20servicio%20de%20Automatizaci%C3%B3n." target="_blank" rel="noopener">Consultar →</a>
+        </div>
+        <div class="service">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M9 3v4"/><path d="M15 3v4"/><path d="M8.5 15l2 2 4-4"/></svg></div>
+          <h3>Acompañamiento mensual</h3>
+          <p>Mantenimiento de reportes, análisis periódico y ajustes a medida que la empresa crece.</p>
+          <a class="consult" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20el%20servicio%20de%20Acompa%C3%B1amiento%20mensual." target="_blank" rel="noopener">Consultar →</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="sobre-mi" class="section">
-    <p class="section-num"><b>03</b> · Sobre mí</p>
-    <div class="about-head">
+  <section id="proyectos" class="band band-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Casos de trabajo</p>
+        <h2>Soluciones implementadas en empresas reales</h2>
+      </div>
+
+      <article class="case">
+        <div class="case-body">
+          <div><p class="case-client">Cadena de estaciones de servicio</p><h3>Consolidación de la información de 7 estaciones</h3></div>
+          <div class="case-grid">
+            <div><p class="tag tag-pink">Situación</p><p>Cada estación registraba sus datos por separado, con seis años de historial distribuidos en distintos archivos.</p></div>
+            <div><p class="tag tag-dark">Solución</p><p>Proceso automatizado que integra la información en una base única y alimenta los reportes de gestión.</p></div>
+            <div class="result"><p class="tag tag-turq">Resultado</p><p>Visión integral y actualizada de todas las estaciones.</p></div>
+          </div>
+          <a class="more" href="proyecto-estaciones.html">Ver caso completo →</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <div><p class="case-client">Cadena de estaciones de servicio</p><h3>Seguimiento mensual y proyección del cierre</h3></div>
+          <div class="case-grid">
+            <div><p class="tag tag-pink">Situación</p><p>El desempeño de cada mes se conocía recién al cierre, sin posibilidad de anticipar desvíos.</p></div>
+            <div><p class="tag tag-dark">Solución</p><p>Seguimiento en tres cortes mensuales y estimación del cierre a partir de datos parciales.</p></div>
+            <div class="result"><p class="tag tag-turq">Resultado</p><p>Detección temprana de desvíos y decisiones tomadas durante el mes, no después.</p></div>
+          </div>
+          <a class="more" href="proyecto-volumenes-parciales.html">Ver caso completo →</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <div><p class="case-client">Asesoría financiera</p><h3>Base de datos y aplicación de gestión de clientes</h3></div>
+          <div class="case-grid">
+            <div><p class="tag tag-pink">Situación</p><p>La información de los clientes estaba repartida entre cuatro agentes de bolsa distintos.</p></div>
+            <div><p class="tag tag-dark">Solución</p><p>Base de datos integrada y una aplicación para registrar clientes, operaciones y seguimiento.</p></div>
+            <div class="result"><p class="tag tag-turq">Resultado</p><p>Toda la información de cada cliente en un solo lugar, con seguimiento ordenado.</p></div>
+          </div>
+          <a class="more" href="proyecto-asesoria.html">Ver caso completo →</a>
+        </div>
+        <div class="case-shot"><img src="assets/asesoria-inicio.png" alt="Pantalla de inicio de la aplicación de gestión de clientes"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="band">
+    <div class="wrap about">
       <img src="assets/foto-luisina.png" alt="Luisina Ysa">
-      <h2>Sobre mí</h2>
-    </div>
-    <p>Profesional orientada al análisis de datos, la generación de indicadores y la mejora de procesos para apoyar la toma de decisiones. Tengo experiencia en procesos ETL, automatización, dashboards y reportes con herramientas de Business Intelligence.</p>
-    <p>Mi formación como Licenciada en Trabajo Social aporta una mirada integral sobre la gestión de la información y el trabajo interdisciplinario, y facilita la articulación entre datos, personas y organizaciones.</p>
-    <p>Actualmente profundizo mi formación en sostenibilidad y criterios ESG, para integrar el análisis de datos en proyectos de sostenibilidad, responsabilidad social y mejora continua.</p>
-
-    <div class="sub-block" id="habilidades">
-      <h3>Herramientas</h3>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h4>Análisis y planillas</h4>
-          <div class="chips"><span>Excel</span><span>Google Sheets</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Visualización</h4>
-          <div class="chips"><span>Power BI</span><span>Looker Studio</span><span>Tableau</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Datos y programación</h4>
-          <div class="chips"><span>SQL</span><span>Python</span><span>Apps Script</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Aplicaciones</h4>
-          <div class="chips"><span>AppSheet</span><span>Google Drive</span></div>
-        </div>
+      <div class="about-text">
+        <p class="eyebrow">Sobre mí</p>
+        <h2>Luisina Ysa, analista de datos</h2>
+        <p>Me especializo en organizar información, construir indicadores y mejorar procesos para facilitar la toma de decisiones en empresas de distintos rubros.</p>
+        <p>Mi formación en Trabajo Social me aporta una mirada centrada en las personas: diseño herramientas pensadas para que los equipos las adopten y las incorporen a su trabajo diario.</p>
       </div>
-      <p class="note">ETL · Modelado de datos · Reporting · Visualización · Automatización</p>
     </div>
   </section>
 
-  <section id="contacto" class="section contact">
-    <p class="section-num"><b>04</b> · Contacto</p>
-    <h2>¿Trabajamos juntos?</h2>
-    <p>Si tenés una propuesta laboral o un proyecto en el que pueda aportar desde la gestión de información, el reporting o la automatización, escribime.</p>
-    <div class="contact-actions">
-      <a href="mailto:ysaluisina@gmail.com?subject=Contacto%20desde%20el%20portfolio" class="btn btn-primary">Contactar por email ↗</a>
+  <section id="proceso" class="band band-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Cómo trabajo</p>
+        <h2>Un proceso claro, de principio a fin</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">01</span><h3>Reunión inicial</h3><p>Conversamos sobre los procesos actuales y las necesidades de información. Sin costo.</p></li>
+        <li><span class="step-num">02</span><h3>Propuesta</h3><p>Alcance, plazos y presupuesto definidos por escrito antes de comenzar.</p></li>
+        <li><span class="step-num">03</span><h3>Desarrollo</h3><p>Avances periódicos para validar cada etapa con el equipo.</p></li>
+        <li><span class="step-num">04</span><h3>Implementación</h3><p>Capacitación al equipo y soporte para los ajustes posteriores.</p></li>
+      </ol>
+      <div class="tools" id="habilidades">
+        <p>Trabajo con las herramientas que la empresa ya utiliza. No es necesario incorporar sistemas nuevos.</p>
+        <div class="chips"><span>Excel</span><span>Google Sheets</span><span>Power BI</span><span>Looker Studio</span><span>Tableau</span><span>AppSheet</span><span>SQL</span><span>Python</span><span>Apps Script</span></div>
+      </div>
     </div>
-    <div class="contact-links">
-      <a href="mailto:ysaluisina@gmail.com" class="text-link">ysaluisina@gmail.com</a>
-      <a href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20vi%20tu%20portfolio." class="text-link" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.linkedin.com/in/luisina-ysa/" class="text-link" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://docs.google.com/document/d/1-1T6qWPYErdSlr_KKcZqEW9jvaXy09xtq06oh1JIVUc/export?format=pdf" class="text-link" id="cv-link" target="_blank" rel="noopener">Descargar CV</a>
+  </section>
+
+  <section id="preguntas" class="band">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq"><h3>¿Es necesario contar con un sistema específico?</h3><p>No. Trabajo sobre las herramientas que la empresa ya utiliza, como Excel o Google Sheets, y propongo incorporar otras solo cuando aportan un beneficio claro.</p></div>
+      <div class="faq"><h3>¿Cuánto tiempo lleva un proyecto?</h3><p>Depende del alcance. El plazo queda definido en la propuesta antes de comenzar.</p></div>
+      <div class="faq"><h3>¿Qué sucede si luego se necesitan cambios?</h3><p>La propuesta incluye un período de soporte para ajustes. Para necesidades continuas está disponible la modalidad de acompañamiento mensual.</p></div>
+      <div class="faq"><h3>¿Cómo se resguarda la información de la empresa?</h3><p>Toda la información se trata de forma confidencial. Si la empresa lo requiere, se firma un acuerdo de confidencialidad.</p></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap contact-inner">
+      <div class="contact-text">
+        <h2>Conversemos sobre las necesidades de <span class="hl">tu empresa</span></h2>
+        <p>Podemos coordinar una primera reunión sin costo para analizar la situación actual y evaluar posibles soluciones.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="wa" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20tus%20servicios." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="mail" href="mailto:ysaluisina@gmail.com?subject=Consulta%20por%20servicios">ysaluisina@gmail.com</a>
+        <a class="li" href="https://www.linkedin.com/in/luisina-ysa/" target="_blank" rel="noopener">Perfil de LinkedIn</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <p>Luisina Ysa · Analista de Datos</p>
+  <div class="wrap">Luisina Ysa · Análisis de datos para empresas</div>
 </footer>
 
 </body>

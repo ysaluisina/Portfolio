@@ -6,17 +6,17 @@
 <title>Análisis y Proyección de Volúmenes Parciales — Luisina Ysa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #0D0D0D;
-  --surface: #1A1A1A;
-  --ink: #FAFAF6;
-  --ink-soft: #A6A39B;
+  --paper: #FFFFFF;
+  --surface: #F5F6F6;
+  --ink: #14181F;
+  --ink-soft: #4E5661;
   --accent: #0BC4D9;
   --accent-lime: #07D9D9;
   --terra: #F24949;
-  --line: #262626;
+  --line: #E1E4E6;
   --max-width: 720px;
 }
 
@@ -30,14 +30,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Roboto', -apple-system, sans-serif;
-  font-size: 17px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: 'Manrope', 'Inter', sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0;
@@ -45,7 +45,7 @@ h1, h2, h3 {
 }
 
 .mono {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
   color: var(--accent);
 }
@@ -71,7 +71,7 @@ a { color: inherit; text-decoration: none; }
   gap: 0.75rem;
 }
 
-.wordmark { font-family: 'Libre Baskerville', serif; font-size: 1.15rem; font-weight: 700; }
+.wordmark { font-family: 'Manrope', sans-serif; font-size: 1.15rem; font-weight: 700; }
 .logo-badge {
   display: inline-flex;
   align-items: center;
@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   background: #F24949;
   color: #FAFAF6;
-  font-family: 'Libre Baskerville', serif;
+  font-family: 'Manrope', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   margin-right: 0.6rem;
@@ -164,6 +164,17 @@ a { color: inherit; text-decoration: none; }
 }
 .flow-arrow { color: var(--terra); font-size: 1rem; }
 
+/* Resaltado turquesa */
+.hl { background: linear-gradient(transparent 55%, rgba(11, 196, 217, 0.35) 55%); padding: 0 2px; color: var(--ink); }
+
+/* Recuadros: se oscurecen al pasar el mouse, como en el inicio */
+.ficha, .flow-box, details.case, .stat-row .stat { transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.ficha:hover, .flow-box:hover, details.case:hover, .stat-row .stat:hover { background: #0D0D0D; border-color: #0D0D0D; transform: translateY(-2px); }
+.ficha:hover, .ficha:hover strong, .flow-box:hover, details.case:hover .case-body strong { color: #FFFFFF; }
+.flow-box:hover span, details.case:hover .case-body, .stat-row .stat:hover .stat-label { color: #C9C6BF !important; }
+details.case:hover summary { color: #0BC4D9; }
+.flow-box, .flow-box:hover { border: 1.5px solid #0BC4D9; }
+
 /* Data model chips */
 .model-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
 .chip {
@@ -228,12 +239,12 @@ details.case .case-body strong { color: var(--ink); }
   text-align: left;
   flex: 1;
   min-width: 150px;
-  background: rgba(255,255,255,0.03);
+  background: rgba(0,0,0,0.03);
   border-left: 3px solid var(--accent);
   border-radius: 4px;
   padding: 0.85rem 1rem;
 }
-.stat-num { font-family: 'Libre Baskerville', serif; font-size: 2.1rem; color: var(--accent); display: block; }
+.stat-num { font-family: 'Manrope', sans-serif; font-size: 2.1rem; color: var(--accent); display: block; }
 .stat-label { font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Dashboard visual card */
@@ -276,7 +287,7 @@ details.case .case-body strong { color: var(--ink); }
 
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
-.skill-group h4 { font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0 0 0.35rem; }
+.skill-group h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0 0 0.35rem; }
 .skill-group p { font-size: 0.92rem; margin: 0; }
 
 /* Experience */
@@ -319,7 +330,7 @@ details.case .case-body strong { color: var(--ink); }
   <section class="hero">
     <p class="eyebrow-plain">Proyecto freelance</p>
     <h1>Análisis y Proyección de Volúmenes Parciales</h1>
-    <p class="hero-sub">Seguimiento mensual de ventas y proyección de cierre para una cadena de estaciones de servicio, a partir de datos parciales.</p>
+    <p class="hero-sub"><mark class="hl">Seguimiento mensual de ventas y proyección de cierre</mark> para una cadena de estaciones de servicio, a partir de datos parciales.</p>
   </section>
 
   <div class="ficha">
@@ -330,7 +341,7 @@ details.case .case-body strong { color: var(--ink); }
 
   <section class="section">
     <h2>El problema</h2>
-    <p>Durante el mes, los volúmenes despachados disponibles son parciales — no el cierre definitivo. Cada encargado de estación carga el avance del mes en tres cortes, y hace falta estimar cómo va a terminar el mes antes de tener el dato final.</p>
+    <p>Durante el mes, los volúmenes despachados disponibles son parciales — no el cierre definitivo. Cada encargado de estación carga el avance del mes en tres cortes, y hace falta <mark class="hl">estimar cómo va a terminar el mes antes de tener el dato final</mark>.</p>
     <div class="flow">
       <div class="flow-box">Corte parcial</div>
       <span class="flow-arrow">→</span>
@@ -344,7 +355,7 @@ details.case .case-body strong { color: var(--ink); }
 
   <section class="section">
     <h2>Cómo se carga</h2>
-    <p>El archivo trabaja únicamente sobre el año en curso. Cada encargado de estación completa el volumen acumulado y los días transcurridos en tres cortes mensuales — el resto se calcula automáticamente.</p>
+    <p>El archivo trabaja únicamente sobre el año en curso. Cada encargado de estación completa el volumen acumulado y los días transcurridos en tres cortes mensuales — <mark class="hl">el resto se calcula automáticamente</mark>.</p>
     <div class="flow">
       <div class="flow-box">Corte 10°<br><span style="font-size:0.75rem;color:var(--ink-soft);">día ~11</span></div>
       <span class="flow-arrow">→</span>
@@ -368,7 +379,7 @@ details.case .case-body strong { color: var(--ink); }
       <span class="flow-arrow">→</span>
       <div class="flow-box">Volumen proyectado al cierre</div>
     </div>
-    <p style="font-family:'Libre Baskerville',serif; font-size:1.1rem; color:var(--accent); text-align:center; margin:1.25rem 0;">Proyección = (Real ÷ Días) × Días del mes</p>
+    <p style="font-family:'Manrope',sans-serif; font-size:1.1rem; color:var(--accent); text-align:center; margin:1.25rem 0;">Proyección = (Real ÷ Días) × Días del mes</p>
     <p>La columna <strong>Proyección vigente</strong> siempre muestra el dato más actualizado disponible: prioriza el Corte 30°; si no existe, toma el 20°; si no existe, toma el 10°. Esto permite ver la situación actual sin revisar todos los cortes.</p>
   </section>
 
@@ -430,7 +441,7 @@ details.case .case-body strong { color: var(--ink); }
       <div class="stat" style="border-left-color:#F24949;"><span class="stat-num" style="color:#F24949;">1</span><span class="stat-label">ciclo anual automatizado</span></div>
     </div>
 
-    <p>El resultado es un sistema de seguimiento mensual que anticipa el cierre del mes desde el primer corte, con dashboards en Looker Studio para monitorear cumplimiento, mix de producto y ritmo de venta.</p>
+    <p>El resultado es un sistema de seguimiento mensual que <mark class="hl">anticipa el cierre del mes desde el primer corte</mark>, con dashboards en Looker Studio para monitorear cumplimiento, mix de producto y ritmo de venta.</p>
 
     <div class="viz-card" style="font-family: Arial, sans-serif;">
       <div style="background:#6b6b6b;color:white;padding:12px;text-align:center;font-weight:bold;border-radius:4px;margin-bottom:12px;">Resumen ejecutivo - GSB</div>

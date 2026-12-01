@@ -6,17 +6,17 @@
 <title>Base de datos y app de gestión de clientes — Luisina Ysa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #0D0D0D;
-  --surface: #1A1A1A;
-  --ink: #FAFAF6;
-  --ink-soft: #A6A39B;
+  --paper: #FFFFFF;
+  --surface: #F5F6F6;
+  --ink: #14181F;
+  --ink-soft: #4E5661;
   --accent: #0BC4D9;
   --accent-lime: #07D9D9;
   --terra: #F24949;
-  --line: #262626;
+  --line: #E1E4E6;
   --max-width: 720px;
 }
 
@@ -30,14 +30,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Roboto', -apple-system, sans-serif;
-  font-size: 17px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: 'Manrope', 'Inter', sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0;
@@ -45,7 +45,7 @@ h1, h2, h3 {
 }
 
 .mono {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
   color: var(--accent);
 }
@@ -71,7 +71,7 @@ a { color: inherit; text-decoration: none; }
   gap: 0.75rem;
 }
 
-.wordmark { font-family: 'Libre Baskerville', serif; font-size: 1.15rem; font-weight: 700; }
+.wordmark { font-family: 'Manrope', sans-serif; font-size: 1.15rem; font-weight: 700; }
 .logo-badge {
   display: inline-flex;
   align-items: center;
@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   background: #F24949;
   color: #FAFAF6;
-  font-family: 'Libre Baskerville', serif;
+  font-family: 'Manrope', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   margin-right: 0.6rem;
@@ -164,6 +164,17 @@ a { color: inherit; text-decoration: none; }
 }
 .flow-arrow { color: var(--terra); font-size: 1rem; }
 
+/* Resaltado turquesa */
+.hl { background: linear-gradient(transparent 55%, rgba(11, 196, 217, 0.35) 55%); padding: 0 2px; color: var(--ink); }
+
+/* Recuadros: se oscurecen al pasar el mouse, como en el inicio */
+.ficha, .flow-box, details.case, .stat-row .stat { transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.ficha:hover, .flow-box:hover, details.case:hover, .stat-row .stat:hover { background: #0D0D0D; border-color: #0D0D0D; transform: translateY(-2px); }
+.ficha:hover, .ficha:hover strong, .flow-box:hover, details.case:hover .case-body strong { color: #FFFFFF; }
+.flow-box:hover span, details.case:hover .case-body, .stat-row .stat:hover .stat-label { color: #C9C6BF !important; }
+details.case:hover summary { color: #0BC4D9; }
+.flow-box, .flow-box:hover { border: 1.5px solid #0BC4D9; }
+
 /* Data model chips */
 .model-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
 .chip {
@@ -228,12 +239,12 @@ details.case .case-body strong { color: var(--ink); }
   text-align: left;
   flex: 1;
   min-width: 150px;
-  background: rgba(255,255,255,0.03);
+  background: rgba(0,0,0,0.03);
   border-left: 3px solid var(--accent);
   border-radius: 4px;
   padding: 0.85rem 1rem;
 }
-.stat-num { font-family: 'Libre Baskerville', serif; font-size: 2.1rem; color: var(--accent); display: block; }
+.stat-num { font-family: 'Manrope', sans-serif; font-size: 2.1rem; color: var(--accent); display: block; }
 .stat-label { font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Dashboard visual card */
@@ -276,7 +287,7 @@ details.case .case-body strong { color: var(--ink); }
 
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
-.skill-group h4 { font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0 0 0.35rem; }
+.skill-group h4 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0 0 0.35rem; }
 .skill-group p { font-size: 0.92rem; margin: 0; }
 
 /* Experience */
@@ -340,7 +351,7 @@ main { overflow-x: clip; }
 .two-col ul { margin-top: 0; }
 
 .insight {
-  font-family: 'Libre Baskerville', serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 1.05rem;
   color: var(--ink);
   border-left: 3px solid var(--terra);
@@ -373,7 +384,7 @@ main { overflow-x: clip; }
   <section class="hero">
     <p class="eyebrow-plain">Proyecto freelance</p>
     <h1>Base de datos y app de gestión de clientes</h1>
-    <p class="hero-sub">Centralización de la cartera de clientes, las calificaciones crediticias y la documentación de una asesoría financiera, en una app de uso interno que el equipo usa en el día a día.</p>
+    <p class="hero-sub"><mark class="hl">Centralización de la cartera de clientes, las calificaciones crediticias y la documentación de una asesoría financiera</mark>, en una app de uso interno que el equipo usa en el día a día.</p>
   </section>
 
   <div class="ficha">
@@ -397,7 +408,7 @@ main { overflow-x: clip; }
       <div class="flow-box">Cruce manual</div>
     </div>
 
-    <p>Para tener la foto completa de un cliente, controlar vencimientos o saber qué documentación faltaba había que revisar a mano archivo por archivo. El objetivo fue <strong>conectar lo que ya existía</strong> y sumar una herramienta simple para el día a día.</p>
+    <p>Para tener la foto completa de un cliente, controlar vencimientos o saber qué documentación faltaba había que revisar a mano archivo por archivo. El objetivo fue <mark class="hl"><strong>conectar lo que ya existía</strong> y sumar una herramienta simple para el día a día</mark>.</p>
   </section>
 
   <section class="section">
@@ -508,7 +519,7 @@ main { overflow-x: clip; }
       <div class="stat" style="border-left-color:#F24949;"><span class="stat-num" style="color:#F24949;">1</span><span class="stat-label">ficha con toda la información de cada cliente</span></div>
     </div>
 
-    <p>La asesoría pasó de trabajar con archivos separados a una sola herramienta con toda la cartera, que el equipo usa a diario. Vencimientos, faltantes y agenda se calculan solos, y la estructura permite sumar nuevas vistas y reportes sin rehacer nada.</p>
+    <p>La asesoría pasó de trabajar con archivos separados a <mark class="hl">una sola herramienta con toda la cartera, que el equipo usa a diario</mark>. <mark class="hl">Vencimientos, faltantes y agenda se calculan solos</mark>, y la estructura permite sumar nuevas vistas y reportes sin rehacer nada.</p>
 
     <figure class="shot">
       <a href="assets/asesoria-reportes.png" target="_blank" title="Ver en tamaño completo"><img src="assets/asesoria-reportes.png" alt="Panel de reportes con indicadores de cartera y gráficos"></a>
