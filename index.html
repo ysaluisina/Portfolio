@@ -72,6 +72,7 @@ img { max-width: 100%; display: block; }
 .section-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 680px; margin-bottom: 40px; }
 .section-head h2 { font-size: 28px; line-height: 1.2; font-weight: 800; border-bottom: 4px solid var(--pink); padding-bottom: 8px; }
 .section-head p { margin: 0; color: var(--ink-soft); }
+.section-head .start b { color: var(--ink); background: linear-gradient(transparent 58%, rgba(11, 196, 217, 0.35) 58%); padding: 0 2px; }
 
 /* Hero */
 .hero { padding-top: 80px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
@@ -108,6 +109,8 @@ img { max-width: 100%; display: block; }
 .tag-pink { color: var(--pink-text); }
 .tag-turq { color: var(--turq-text); }
 .tag-dark { color: var(--ink); }
+.problem-ex { margin: 12px 0 0; font-size: 13.5px; font-style: italic; color: var(--turq-text); transition: color 0.2s ease; }
+.problem:hover .problem-ex { color: var(--turq); }
 .problem-text { margin: 0; font-size: 15px; color: var(--ink-soft); transition: color 0.2s ease; }
 .problem h3 { font-size: 16px; line-height: 1.3; color: var(--ink); margin-bottom: 2px; transition: color 0.2s ease; }
 .problem .fix { border-top: 1px solid var(--line); padding-top: 16px; transition: border-color 0.2s ease; }
@@ -275,23 +278,23 @@ img { max-width: 100%; display: block; }
       </div>
       <div class="problems">
         <div class="problem">
-          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La información está distribuida en múltiples planillas, sistemas y correos, sin una versión confiable.</p></div>
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La información está distribuida en múltiples planillas, sistemas y correos, sin una versión confiable.</p><p class="problem-ex">Ej.: ventas, stock, cobranzas y órdenes de trabajo en archivos distintos.</p></div>
           <div class="fix"><p class="tag tag-turq">Solución</p><h3>Centralización de datos</h3><p>Una base única, ordenada y actualizada.</p></div>
         </div>
         <div class="problem">
-          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La elaboración de los reportes periódicos requiere procesos manuales y demanda días de trabajo.</p></div>
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">La elaboración de los reportes periódicos requiere procesos manuales y demanda días de trabajo.</p><p class="problem-ex">Ej.: el cierre de ventas o de costos de cada mes.</p></div>
           <div class="fix"><p class="tag tag-turq">Solución</p><h3>Tableros de gestión</h3><p>Indicadores clave que se actualizan automáticamente.</p></div>
         </div>
         <div class="problem">
-          <div><p class="tag tag-pink">Problema</p><p class="problem-text">Los resultados del mes se conocen recién al cierre, cuando ya no hay margen para corregir.</p></div>
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">Los resultados del mes se conocen recién al cierre, cuando ya no hay margen para corregir.</p><p class="problem-ex">Ej.: saber a mitad de mes si se va a llegar al objetivo de ventas.</p></div>
           <div class="fix"><p class="tag tag-turq">Solución</p><h3>Seguimiento y proyecciones</h3><p>Control parcial del período y estimación del cierre.</p></div>
         </div>
         <div class="problem">
-          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El equipo dedica horas a tareas repetitivas: copiar datos, consolidar archivos, enviar reportes.</p></div>
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El equipo dedica horas a tareas repetitivas: copiar datos, consolidar archivos, enviar reportes.</p><p class="problem-ex">Ej.: pasar pedidos de un archivo a otro o armar el mismo informe cada semana.</p></div>
           <div class="fix"><p class="tag tag-turq">Solución</p><h3>Automatización de procesos</h3><p>Menos tareas manuales y menos errores.</p></div>
         </div>
         <div class="problem">
-          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El seguimiento de clientes, vencimientos y actividades depende de la memoria de cada persona.</p></div>
+          <div><p class="tag tag-pink">Problema</p><p class="problem-text">El seguimiento de clientes, vencimientos y actividades depende de la memoria de cada persona.</p><p class="problem-ex">Ej.: presupuestos sin respuesta, pagos por vencer, pedidos pendientes.</p></div>
           <div class="fix"><p class="tag tag-turq">Solución</p><h3>Aplicaciones de gestión</h3><p>Herramientas simples para registrar y controlar cada tarea.</p></div>
         </div>
         <div class="problem problem-cta">
@@ -307,6 +310,7 @@ img { max-width: 100%; display: block; }
       <div class="section-head">
         <p class="eyebrow">Modalidades de trabajo</p>
         <h2>Servicios</h2>
+        <p class="start">¿No sabés por dónde empezar? El primer paso es el <b>diagnóstico de datos</b>.</p>
       </div>
       <div class="services">
         <div class="service">
@@ -318,7 +322,7 @@ img { max-width: 100%; display: block; }
         <div class="service">
           <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/><path d="M5 9l4-3 4 2 6-4"/></svg></div>
           <h3>Tablero de gestión</h3>
-          <p>Definición de indicadores y desarrollo de un tablero en Power BI, Looker Studio o Google Sheets.</p>
+          <p>Definición de indicadores y desarrollo de un tablero de gestión.</p>
           <a class="consult" href="https://wa.me/5492317559681?text=Hola%20Luisina%2C%20quisiera%20consultar%20por%20el%20servicio%20de%20Tablero%20de%20gesti%C3%B3n." target="_blank" rel="noopener">Consultar →</a>
         </div>
         <div class="service">
